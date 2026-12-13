@@ -397,7 +397,7 @@ li+li{margin-top:6px}
 <body>
 <header class="bar"><div class="wrap">
   <a class="me" href="#">Ziah Rizo</a>
-  <nav aria-label="Pages"><a href="#" data-r="home">Home</a><a href="#cursive-world" data-r="cursive-world">Cursive<span class="lg"> World</span></a><a href="#sprout-banking" data-r="sprout-banking">Sprout<span class="lg"> Banking</span></a><a href="#harriz" data-r="harriz">Harriz</a></nav>
+  <nav aria-label="Pages"><a href="#" data-r="home">Home</a><a href="#typography" data-r="typography">Typography</a><a href="#ux-ui-design" data-r="ux-ui-design">UX/UI Design</a></nav>
 </div></header>
 
 <!-- ================= LANDING ================= -->
@@ -406,9 +406,9 @@ li+li{margin-top:6px}
     <section class="hero">
       <h1>Ziah Rizo</h1>
       <div class="intro"><div class="role">Product Design</div>
-        <p>Product design and typography: a storybook game that keeps cursive handwriting alive, a desktop planner that helps one mom save for a trip home, and Harriz, a Basque-inspired typeface designed with Cait Stratton and Caitlyn Magtibay.</p></div>
+        <p>UX/UI design and typography: a storybook game that keeps cursive handwriting alive, a desktop planner that helps one mom save for a trip home, and Harriz, a Basque-inspired typeface designed with Cait Stratton and Caitlyn Magtibay.</p></div>
     </section>
-    <div class="shead"><div class="t"><h2><small>01</small>Product design</h2><span>2 case studies</span></div><p>Apps and tools designed around one person’s real goal.</p></div>
+    <div class="shead" id="ux-ui-design"><div class="t"><h2><small>01</small>UX/UI design</h2><span>2 case studies</span></div><p>Apps and tools designed around one person’s real goal.</p></div>
     <div class="cards" style="padding-bottom:96px">
       <a class="card c-cw" href="#cursive-world">
         <div class="pic"><div class="phone" style="width:min(480px,100%)"><img src="assets/cw_01.jpg" alt="Cursive World title screen"></div></div>
@@ -895,12 +895,14 @@ $('hz-hl').innerHTML=[['A','U+0041','Serifs and straight stems','The star cut in
 /* router */
 const views={'':'home','cursive-world':'cursive-world','sprout-banking':'sprout-banking','harriz':'harriz','harriz-design':'harriz-design','harriz-exhibition':'harriz-exhibition'};
 const titles={home:'Ziah Rizo Portfolio','cursive-world':'Cursive World · Ziah Rizo','sprout-banking':'Sprout Banking · Ziah Rizo','harriz':'Harriz · Type design · Ziah Rizo','harriz-design':'Harriz · Designing with the typeface · Ziah Rizo','harriz-exhibition':'Harriz · Exhibition · Ziah Rizo'};
-function show(){const h=location.hash.slice(1);const v=views[h]||'home';
+const anchors={'typography':'typography','ux-ui-design':'ux-ui-design'};
+const group=v=>v.startsWith('harriz')?'typography':(v==='cursive-world'||v==='sprout-banking')?'ux-ui-design':'home';
+function show(){const h=location.hash.slice(1);const v=views[h]||'home';const anchor=anchors[h];
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!=='v-'+v);
-  document.querySelectorAll('.bar nav a').forEach(a=>(a.dataset.r===v||(a.dataset.r==='harriz'&&v.startsWith('harriz')))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const cur=anchor||group(v);document.querySelectorAll('.bar nav a').forEach(a=>a.dataset.r===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   document.querySelectorAll('.hz .parts a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   document.querySelectorAll('[data-rail]').forEach(w=>w.querySelector('.rail').dispatchEvent(new Event('scroll')));
-  document.title=titles[v];window.scrollTo(0,0);}
+  document.title=titles[v];if(anchor){const go=b=>document.getElementById(anchor).scrollIntoView({behavior:b});if(document.readyState==='complete')requestAnimationFrame(()=>go(matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'));else addEventListener('load',()=>go('instant'),{once:true});}else window.scrollTo(0,0);}
 addEventListener('hashchange',show);show();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
 }
