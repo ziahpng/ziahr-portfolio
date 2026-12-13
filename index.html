@@ -48,6 +48,14 @@ li+li{margin-top:6px}
 .home .role{font-size:clamp(22px,2.6vw,30px);font-weight:500;letter-spacing:-.01em}
 .home .intro p{font-size:19px;line-height:1.6;color:rgba(30,30,30,.7)}
 .home .lbl{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(30,30,30,.12);padding-bottom:16px;margin-bottom:28px}
+.home .shead{display:grid;gap:10px;border-bottom:1px solid rgba(30,30,30,.12);padding-bottom:20px;margin-bottom:32px}
+.home .shead .t{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.home .shead h2{display:flex;align-items:baseline;gap:16px;font-size:clamp(30px,3.4vw,40px);font-weight:700;letter-spacing:-.02em}
+.home .shead h2 small{font-size:16px;font-weight:600;color:rgba(30,30,30,.45);letter-spacing:0}
+.home .shead .t>span{font-size:15px;color:rgba(30,30,30,.55)}
+.home .shead p{font-size:17px;color:rgba(30,30,30,.65)}
+.home .band{background:#faf7f2;padding:80px 0 0}
+@media(max-width:600px){.home .band{padding-top:56px}}
 .home .lbl h2{font-size:20px;font-weight:600}
 .home .lbl span{font-size:15px;color:rgba(30,30,30,.55)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:120px}
@@ -400,8 +408,8 @@ li+li{margin-top:6px}
       <div class="intro"><div class="role">Product Design</div>
         <p>Product design and typography: a storybook game that keeps cursive handwriting alive, a desktop planner that helps one mom save for a trip home, and Harriz, a Basque-inspired typeface designed with Cait Stratton and Caitlyn Magtibay.</p></div>
     </section>
-    <div class="lbl"><h2>Product design</h2><span>2 case studies</span></div>
-    <div class="cards" style="padding-bottom:72px">
+    <div class="shead"><div class="t"><h2><small>01</small>Product design</h2><span>2 case studies</span></div><p>Apps and tools designed around one person’s real goal.</p></div>
+    <div class="cards" style="padding-bottom:96px">
       <a class="card c-cw" href="#cursive-world">
         <div class="pic"><div class="phone" style="width:min(480px,100%)"><img src="assets/cw_01.jpg" alt="Cursive World title screen"></div></div>
         <div><h3>Cursive World</h3><p>Small letters, big adventures. A storybook game where kids learn cursive on real paper and the camera checks their work.</p></div>
@@ -415,16 +423,18 @@ li+li{margin-top:6px}
         <span class="go">View case study →</span>
       </a>
     </div>
-    <div class="lbl" id="typography"><h2>Typography</h2><span>1 project</span></div>
+  </div>
+  <section class="band" id="typography"><div class="wrap">
+    <div class="shead"><div class="t"><h2><small>02</small>Typography</h2><span>1 project</span></div><p>Type design from research to print: a typeface, a zine, letterpress and an exhibition.</p></div>
     <div class="cards">
       <a class="card c-hz" href="#harriz">
         <div class="pic"><span>HA<span style="margin-left:-.08em">RR</span>IZ</span></div>
-        <div><h3>Harriz</h3><p>A Basque-inspired display typeface, from research with Reno’s Basque community to a riso zine, letterpress prints and a gallery exhibition.</p></div>
+        <div><h3>Harriz</h3><p>A Basque-inspired display typeface, from community research to a riso zine, letterpress and a gallery show.</p></div>
         <div class="tags"><span>Type design</span><span>Letterpress</span><span>Exhibition</span></div>
         <span class="go">View case study →</span>
       </a>
     </div>
-  </div>
+  </div></section>
   <footer class="foot"><div class="wrap"><span>© 2026 Ziah Rizo</span></div></footer>
 </main>
 
