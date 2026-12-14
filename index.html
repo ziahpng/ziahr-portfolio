@@ -264,6 +264,9 @@ li+li{margin-top:6px}
 .hz .brand .hf{font-size:32px}
 .hz .brand small{font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
 .hz .top nav div{display:flex;gap:40px;flex-wrap:wrap}
+#v-harriz .top nav div{gap:28px}
+@media(max-width:1309px){.hz .brand small{display:none}.hz .top nav div{gap:24px}}
+@media(min-width:601px) and (max-width:1000px){.hz .top nav{flex-wrap:nowrap}.hz .top nav div{flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none}.hz .top nav div::-webkit-scrollbar{display:none}.hz .top nav button{flex-shrink:0}}
 .hz .top nav button{font-weight:500;font-size:15px;color:#fff}
 .hz .top .body{display:grid;grid-template-columns:minmax(0,560fr) minmax(0,600fr);gap:40px;align-items:center}
 .hz .top h1{font-size:clamp(64px,10.5vw,141px);white-space:nowrap}
@@ -422,7 +425,7 @@ li+li{margin-top:6px}
 .hz .hzfoot{background:var(--g);color:#fff;padding:40px 0}
 .hz .hzfoot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .hz .hzfoot span{font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-.hz .hzfoot a{text-decoration:none;font-weight:500}
+.hz .hzfoot a{text-decoration:none;font-weight:500}.hz .hzfoot small{font-size:14px;opacity:.85}
 @media(max-width:1100px){.hz .intro,.hz .refs,.hz .concept,.hz .take,.hz .about,.hz .gv{grid-template-columns:minmax(0,1fr)}.hz .about .vr{display:none}.hz .themes{grid-template-columns:1fr 1fr}.hz .map{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.hz .top .body{grid-template-columns:minmax(0,1fr)}.hz .cols4{grid-template-columns:1fr 1fr;gap:28px 0}.hz .cols4>div:nth-child(3){padding-left:0;border-left:0}.hz .anat,.hz .people,.hz .hl{grid-template-columns:1fr 1fr}.hz .rail{grid-auto-columns:calc((100% - 24px)/2)}.hz .samples{grid-template-columns:minmax(0,1fr)}.hz .photos{flex-wrap:wrap}.hz .photos figure{flex-basis:40%}}
 @media(max-width:600px){.hz .top nav div{display:none}.hz .anat,.hz .people,.hz .hl,.hz .map,.hz .cols4,.hz .themes,.hz .brief .two{grid-template-columns:minmax(0,1fr)}.hz .cols4>div{padding:0;border-left:0}.hz .rail{grid-auto-columns:85%}.hz .gv{padding:28px}.hz .gv .stage{font-size:180px;height:230px}.hz .head{padding:28px}.hz .zine .covers{grid-template-columns:1fr 1fr}.hz .photos figure{flex-basis:100%}.hz h2{font-size:32px}}
@@ -572,7 +575,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
   </div></section>
   <div class="next"><a href="#" style="background:transparent;color:#3c2a16;padding-left:0">← All work</a><a href="#sprout-banking">Next: Sprout Banking →</a></div>
   </div>
-  <footer class="cwfoot"><div class="wrap"><span style="font-weight:500">Small letters, Big adventures</span></div></footer>
+  <footer class="cwfoot"><div class="wrap"><span style="font-weight:500">Small letters, Big adventures</span><span>© 2026 Ziah Rizo</span></div></footer>
 </main>
 
 <!-- ================= SPROUT BANKING ================= -->
@@ -676,7 +679,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
   </div></section>
   <div class="next"><a href="#cursive-world" style="background:transparent;color:#01296e;padding-left:0">← Cursive World</a><a href="#harriz">Next: Harriz →</a></div>
   </div>
-  <footer class="spfoot"><div class="wrap"><span class="cap">Case study · Desktop web app</span></div></footer>
+  <footer class="spfoot"><div class="wrap"><span class="cap">Case study · Desktop web app</span><span>© 2026 Ziah Rizo</span></div></footer>
 </main>
 
 <!-- ================= HARRIZ ================= -->
@@ -772,7 +775,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
   </section>
   <div class="next"><a href="#" style="background:transparent;color:var(--ink);padding-left:0">← All work</a><a href="#harriz-design">Next: Designing with the typeface →</a></div>
   </div>
-  <footer class="hzfoot"><div class="wrap"><span>Case study · Typeface</span><a href="#">Back to all work →</a></div></footer>
+  <footer class="hzfoot"><div class="wrap"><span>Case study · Typeface</span><small>© 2026 Ziah Rizo</small><a href="#">Back to all work →</a></div></footer>
 </main>
 
 <!-- ================= HARRIZ · DESIGNING WITH THE TYPEFACE ================= -->
@@ -837,7 +840,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
   </section>
   <div class="next"><a href="#harriz" style="background:transparent;color:var(--ink);padding-left:0">← Type design</a><a href="#harriz-exhibition">Next: Exhibition →</a></div>
   </div>
-  <footer class="hzfoot"><div class="wrap"><span>Case study · Typeface</span><a href="#">Back to all work →</a></div></footer>
+  <footer class="hzfoot"><div class="wrap"><span>Case study · Typeface</span><small>© 2026 Ziah Rizo</small><a href="#">Back to all work →</a></div></footer>
 </main>
 
 <!-- ================= HARRIZ · EXHIBITION ================= -->
@@ -883,7 +886,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
   </section>
   <div class="next"><a href="#harriz-design" style="background:transparent;color:var(--ink);padding-left:0">← Designing with the typeface</a><a href="#">All work →</a></div>
   </div>
-  <footer class="hzfoot"><div class="wrap"><span>Case study · Typeface</span><a href="#">Back to all work →</a></div></footer>
+  <footer class="hzfoot"><div class="wrap"><span>Case study · Typeface</span><small>© 2026 Ziah Rizo</small><a href="#">Back to all work →</a></div></footer>
 </main>
 
 <script>
