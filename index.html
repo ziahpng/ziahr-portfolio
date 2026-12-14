@@ -354,6 +354,14 @@ li+li{margin-top:6px}
 .hz .gv .nav{display:flex;gap:12px;align-items:center}
 .hz .gv .nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);color:#fff;font-size:18px;flex:none}
 .hz .gv .nav span{font-size:13px;opacity:.75}
+.hz .all{background:var(--g);color:#fff;border-radius:12px;padding:40px 48px 48px;display:grid;gap:36px}
+.hz .all .grp>.cap{display:block;color:#fff;opacity:.85;margin-bottom:14px}.hz .all .grp>.cap small{opacity:.75;font-size:13px;letter-spacing:0;text-transform:none;font-weight:500;margin-left:10px}
+.hz .all .tiles{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:8px}
+@media(max-width:1100px){.hz .all .tiles{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}}
+.hz .all .tiles span{aspect-ratio:1;display:grid;place-items:center;font-family:Harriz,serif;font-size:54px;line-height:1;padding-top:.08em;border:1px solid rgba(255,255,255,.2);border-radius:8px;transition:background .15s,color .15s}
+.hz .all .tiles.lig span{font-size:42px}
+.hz .all .tiles span:hover{background:#fff;color:var(--g)}
+@media(max-width:600px){.hz .all{padding:28px}.hz .all .tiles{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}.hz .all .tiles span{font-size:40px}.hz .all .tiles.lig span{font-size:30px}}
 .hz .hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .hz .hl article{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .hz .hl .box{background:var(--warm);height:360px;display:grid;place-items:center;position:relative}
@@ -714,13 +722,17 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
   <section class="sec" id="hz5"><div class="lab"><b>05</b>The typeface as a whole</div>
     <div class="sets" id="hz-sets"></div>
   </section>
+  <section class="sec" id="hz-all-sec"><div class="lab"><b>06</b>The full character set</div>
+    <div class="intro"><h2>Every glyph at once</h2><p class="lead">All 71 glyphs of Harriz on one page: 26 letters, 8 accented capitals, 7 ligatures, 10 numerals and 20 marks and symbols.</p></div>
+    <div class="all" id="hz-all"></div>
+  </section>
 
-  <section class="sec" id="hz6"><div class="lab"><b>06</b>Letterform highlights</div>
+  <section class="sec" id="hz6"><div class="lab"><b>07</b>Letterform highlights</div>
     <div class="intro"><h2>Three letters, one system</h2><p class="lead">Each highlight pairs a rule the whole alphabet shares with a detail only that letter has. Together they show how Harriz stays consistent as a family while giving each letter its own character.</p></div>
     <div class="hl" id="hz-hl"></div>
   </section>
 
-  <section class="sec" id="hz7"><div class="lab"><b>07</b>Typed examples</div>
+  <section class="sec" id="hz7"><div class="lab"><b>08</b>Typed examples</div>
     <div class="intro"><h2>Harriz in use</h2><p class="lead">We set Basque words at display size and ran longer lines of text to see how the letters hold together, from a single headline down to small text.</p></div>
     <div class="head"><div class="lr"><span class="cap">Headline · Display</span><span class="sub" style="font-size:14px">Ongi etorri — “Welcome” in Euskara</span></div>
       <div class="hf" aria-label="Ongi etorri"><span style="margin-right:-.045em">O</span><span style="margin-right:-.02em">N</span><span style="margin-right:-.02em">G</span><span style="margin-right:-.155em">I</span><span>&nbsp;</span><span style="margin-right:-.06em">E</span><span style="margin-right:-.065em">T</span><span style="margin-right:-.04em">O</span><span style="margin-right:-.025em">RR</span><span>I</span></div></div>
@@ -730,7 +742,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
     </div>
   </section>
 
-  <section class="sec" id="hz8"><div class="lab"><b>08</b>Reflection</div>
+  <section class="sec" id="hz8"><div class="lab"><b>09</b>Reflection</div>
     <div class="intro"><h2>What Harriz taught me</h2><div class="lead"><p>Harriz showed me how much research can shape a typeface. Listening to members of Reno’s Basque community and studying carved stones and painted signs gave each decision a reason, from the star cut-outs to the curved legs.</p><p style="margin-top:14px">Working as a team of three taught me how to keep a large character set consistent. When we changed the star, nearly every letter changed with it, so every decision had to hold up across the whole alphabet, not just one letter.</p></div></div>
   </section>
   <div class="next"><a href="#" style="background:transparent;color:#2a1a17;padding-left:0">← All work</a><a href="#harriz-design">Next: Designing with the typeface →</a></div>
@@ -902,6 +914,7 @@ const sets=[['Letters','A–Z',[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>[c,'Lett
  ['Accents','Accented capitals',[...'ÁÇÉÍÑÓÚÜ'].map(c=>[c,'Accent '+c,cp(c)]),'accent'],
  ['Ligatures','Basque digraphs',['DD','LL','RR','TS','TT','TX','TZ'].map(c=>[c,'Ligature '+c,c[0]+' + '+c[1]]),'ligature']];
 const esc=c=>c.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+$('hz-all').innerHTML=[0,3,4,2,1].map(k=>{const [t,sub,g]=sets[k];return `<div class="grp"><span class="cap">${t}<small>${sub} · ${g.length}</small></span><div class="tiles${k===4?' lig':''}">${g.map(([c,nm,code])=>`<span title="${esc(nm)} · ${code}" role="img" aria-label="${esc(nm)}">${esc(c)}</span>`).join('')}</div></div>`}).join('');
 $('hz-sets').innerHTML=sets.map(([t,sub,g,w],k)=>`<div class="gv" data-set="${k}"><div class="stage" aria-hidden="true"><span></span></div><div><div class="hd"><div><span class="cap">${t}</span><small>${sub} · ${g.length} glyphs</small></div><span class="cnt"></span></div><div class="nm" aria-live="polite"></div><div class="code"></div><input type="range" min="0" max="${g.length-1}" value="0" aria-label="Step through ${t.toLowerCase()}"><div class="nav"><button data-d="-1" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button><span>Swipe, drag or use the arrows to step through each ${w}.</span></div></div></div>`).join('');
 document.querySelectorAll('.gv').forEach(el=>{const g=sets[+el.dataset.set][2];const st=el.querySelector('.stage span'),rg=el.querySelector('input'),n=g.length;
   const set=i=>{i=(i+n)%n;rg.value=i;const [c,nm,code]=g[i];st.textContent=c;el.querySelector('.nm').textContent=nm;el.querySelector('.code').textContent=code;el.querySelector('.cnt').textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');};
