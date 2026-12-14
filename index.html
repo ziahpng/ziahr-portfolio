@@ -430,6 +430,15 @@ li+li{margin-top:6px}
 @media(max-width:900px){.hz .top .body{grid-template-columns:minmax(0,1fr)}.hz .cols4{grid-template-columns:1fr 1fr;gap:28px 0}.hz .cols4>div:nth-child(3){padding-left:0;border-left:0}.hz .anat,.hz .people,.hz .hl{grid-template-columns:1fr 1fr}.hz .rail{grid-auto-columns:calc((100% - 24px)/2)}.hz .samples{grid-template-columns:minmax(0,1fr)}.hz .photos{flex-wrap:wrap}.hz .photos figure{flex-basis:40%}}
 @media(max-width:600px){.hz .top nav div{display:none}.hz .anat,.hz .people,.hz .hl,.hz .map,.hz .cols4,.hz .themes,.hz .brief .two{grid-template-columns:minmax(0,1fr)}.hz .cols4>div{padding:0;border-left:0}.hz .rail{grid-auto-columns:85%}.hz .gv{padding:28px}.hz .gv .stage{font-size:180px;height:230px}.hz .head{padding:28px}.hz .zine .covers{grid-template-columns:1fr 1fr}.hz .photos figure{flex-basis:100%}.hz h2{font-size:32px}}
 
+/* ---------- pinned section bar (Cursive World, Sprout Banking) ---------- */
+.secbar{position:fixed;left:0;right:0;top:56px;z-index:14;background:var(--sbbg);border-bottom:1px solid var(--line);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.secbar.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.secbar .secnav{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}.secbar .secnav::-webkit-scrollbar{display:none}
+.secbar button{font-size:14px;font-weight:500;line-height:18px;padding:14px 0 11px;border-bottom:3px solid transparent;color:var(--sbmut);white-space:nowrap;flex-shrink:0}
+.secbar button:hover{color:var(--sbink)}.secbar button.on{color:var(--sbink);border-color:var(--sbac)}
+.secbar.sb-cw{--line:rgba(121,121,121,.35);--sbbg:rgba(248,248,246,.95);--sbink:#3c2a16;--sbmut:rgba(60,42,22,.55);--sbac:#6e7d51}
+.secbar.sb-sp{--line:#c8ddf5;--sbbg:rgba(253,251,242,.95);--sbink:#01296e;--sbmut:rgba(1,41,110,.55);--sbac:#2857aa}
+html:has(.cw:not([hidden])),html:has(.sp:not([hidden])){scroll-padding-top:112px}
 /* ---------- scroll progress + star cursor (every page) ---------- */
 .progress{position:fixed;left:0;right:0;top:55px;height:3px;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 .progress.on{opacity:1;visibility:visible;transition:opacity .2s}
@@ -976,10 +985,18 @@ function show(){const h=location.hash.slice(1);const v=views[h]||'home';const an
 addEventListener('hashchange',show);show();
 document.querySelectorAll('.view.hz').forEach(v=>{const wrap=v.querySelector('.parts .wrap');const src=v.querySelectorAll('.top nav div button');if(!wrap||!src.length)return;
   const nav=document.createElement('div');nav.className='secnav';nav.setAttribute('aria-label','Sections');src.forEach(b=>{const c=document.createElement('button');c.dataset.go=b.dataset.go;c.textContent=b.textContent;nav.appendChild(c);});wrap.appendChild(nav);});
+document.querySelectorAll('.view.cw,.view.sp').forEach(v=>{const top=v.querySelector('header.top');const src=top&&top.querySelectorAll('nav div button');if(!src||!src.length)return;
+  const bar=document.createElement('nav');bar.className='secbar sb-'+(v.classList.contains('cw')?'cw':'sp');bar.dataset.for=v.id;bar.setAttribute('aria-label','Sections');bar.innerHTML='<div class="wrap"><div class="secnav"></div></div>';const sn=bar.querySelector('.secnav');
+  src.forEach(b=>{const c=document.createElement('button');c.dataset.go=b.dataset.go;c.textContent=b.textContent;sn.appendChild(c);});document.body.appendChild(bar);});
+function barSpy(){const v=document.querySelector('.view.cw:not([hidden]),.view.sp:not([hidden])');document.querySelectorAll('.secbar').forEach(b=>{if(!v||b.dataset.for!==v.id)b.classList.remove('on');});if(!v)return;const bar=document.querySelector('.secbar[data-for="'+v.id+'"]'),top=v.querySelector('header.top');if(!bar||!top)return;
+  bar.classList.toggle('on',top.getBoundingClientRect().bottom<=56);const btns=[...bar.querySelectorAll('button')];let cur=null;const lim=56+bar.offsetHeight+80;
+  btns.forEach(b=>{const t=document.getElementById(b.dataset.go);if(t&&t.getBoundingClientRect().top<=lim)cur=b;});if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)cur=btns[btns.length-1];btns.forEach(b=>b.classList.toggle('on',b===cur));
+  const sn=cur&&cur.parentElement;if(sn&&sn.scrollWidth>sn.clientWidth){const x=cur.offsetLeft-sn.offsetLeft;if(x<sn.scrollLeft||x+cur.offsetWidth>sn.scrollLeft+sn.clientWidth)sn.scrollLeft=x-12;}}
+addEventListener('scroll',barSpy,{passive:true});addEventListener('resize',barSpy);addEventListener('hashchange',()=>setTimeout(barSpy,50));setTimeout(barSpy,0);
 function secSpy(){const v=document.querySelector('.view.hz:not([hidden])');if(!v)return;const parts=v.querySelector('.parts'),top=v.querySelector('.top');if(!parts||!top)return;
   parts.classList.toggle('stuck',top.getBoundingClientRect().bottom<=parts.offsetHeight+60);
   const btns=[...parts.querySelectorAll('.secnav button')];let cur=null;const lim=parts.getBoundingClientRect().bottom+80;
-  btns.forEach(b=>{const t=document.getElementById(b.dataset.go);if(t&&t.getBoundingClientRect().top<=lim)cur=b;});
+  btns.forEach(b=>{const t=document.getElementById(b.dataset.go);if(t&&t.getBoundingClientRect().top<=lim)cur=b;});if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)cur=btns[btns.length-1];
   btns.forEach(b=>b.classList.toggle('on',b===cur));const sn=cur&&cur.parentElement;if(sn&&sn.scrollWidth>sn.clientWidth){const x=cur.offsetLeft-sn.offsetLeft;if(x<sn.scrollLeft||x+cur.offsetWidth>sn.scrollLeft+sn.clientWidth)sn.scrollLeft=x-12;}}
 addEventListener('scroll',secSpy,{passive:true});addEventListener('resize',secSpy);addEventListener('hashchange',()=>setTimeout(secSpy,50));setTimeout(secSpy,0);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
