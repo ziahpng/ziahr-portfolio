@@ -256,33 +256,49 @@ li+li{margin-top:6px}
 .hz .hf{font-family:Harriz,serif;font-weight:400;line-height:1}
 .hz .lab b{color:var(--g)}
 .hz .cap{font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
-.hz .top{background:var(--g);color:#fff;position:relative;padding-bottom:110px}
-.hz .top nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:28px 0}
-.hz .brand{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.hz .top{background:var(--g);color:#fff;position:relative;padding-bottom:120px}
+.hz .top nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:32px 0 40px}
+.hz .brand{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .hz .brand .hf{font-size:32px}
 .hz .brand small{font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
-.hz .top nav div{display:flex;gap:32px;flex-wrap:wrap}
+.hz .top nav div{display:flex;gap:40px;flex-wrap:wrap}
 .hz .top nav button{font-weight:500;font-size:15px;color:#fff}
-.hz .top .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hz .top .body{display:grid;grid-template-columns:minmax(0,560fr) minmax(0,600fr);gap:40px;align-items:center}
 .hz .top h1{font-size:clamp(64px,10.5vw,141px);white-space:nowrap}
 .hz .top h1 span{display:inline-block}
-.hz .tag{font-size:26px;font-weight:500;margin-top:24px}
-.hz .credit{font-size:16px;font-weight:500;opacity:.85;margin-top:10px}
-.hz .meta{display:flex;gap:36px;flex-wrap:wrap;margin-top:28px}
+.hz .tag{font-size:26px;font-weight:500;margin-top:28px}
+.hz .credit{font-size:16px;font-weight:500;opacity:.85;margin-top:28px}
+.hz .meta{display:flex;gap:36px;flex-wrap:wrap;margin-top:36px}
 .hz .meta span{display:block;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
 .hz .meta b{font-size:22px;font-weight:600}
-.hz .spec{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border-radius:16px;overflow:hidden;aspect-ratio:600/416}
+.hz .spec{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#e8ded2;border-radius:16px;overflow:hidden;aspect-ratio:600/416}
 .hz .spec div{background:#faf7f2;display:grid;place-items:center;align-content:center;gap:10px;color:var(--r)}
-.hz .spec .hf{font-size:clamp(64px,9vw,140px)}
+.hz .spec .hf{font-size:clamp(64px,9.72vw,140px);position:relative;top:.17em}.hz .spec small{line-height:15px}
 .hz .spec small{font-size:12px;font-weight:500;color:rgba(42,26,23,.6)}
 .hz .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px}
 .hz .parts{border-bottom:1px solid var(--line);background:rgba(250,247,242,.94);backdrop-filter:blur(8px);position:sticky;top:56px;z-index:15}
 .hz .parts .wrap{display:flex;gap:40px;flex-wrap:wrap}
-.hz .parts a{display:flex;gap:10px;text-decoration:none;font-weight:500;font-size:15px;color:#8a8380;padding:22px 0 14px;border-bottom:3px solid transparent}
+.hz .parts a{display:flex;gap:10px;text-decoration:none;font-weight:500;font-size:15px;color:#8a8380;padding:24px 0 14px;line-height:18px;border-bottom:3px solid transparent}
 .hz .parts a b{font-weight:600;letter-spacing:.04em}
 .hz .parts a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--r)}.hz .parts a[aria-current] b{color:var(--g)}
 .hz .sec:first-of-type{border-top:0}
-.hz .intro{display:grid;grid-template-columns:520px minmax(0,1fr);gap:56px;margin-bottom:40px}
+.hz .sec{padding:88px 0;display:flex;flex-direction:column;gap:var(--gap,40px)}
+.hz .sec>.lab{margin-bottom:0;line-height:21px}
+.hz .cap{line-height:16px}
+@media(min-width:1101px){.hz .refs .pics{height:420px}.hz .refs .pics>div{grid-template-rows:1fr 1fr;min-height:0}.hz .refs .pics figure{height:100%;min-height:0}.hz .intro .specs{flex-wrap:nowrap;width:max-content}}
+.hz .head .hf{line-height:.745}
+.hz figcaption{line-height:1.25}
+.hz .blk>h2{font-size:32px;line-height:1.2}.hz .blk>p.lead{font-size:17px}
+.hz .refs h2{line-height:1.1}.hz .refs .lead{line-height:1.5}
+.hz .cols4 p,.hz .map p,.hz .anat p,.hz .themes p,.hz .samples p{line-height:1.5}
+.hz .anat h3{font-size:16px}.hz .anat p{font-size:14px}
+.hz .people small{line-height:1.45}
+.hz .head .lr{line-height:17px}
+.hz .hzfoot a{font-size:14px}.hz .hzfoot{line-height:1.2}
+.hz .top nav button{font-size:16px}
+.hz .sec>.blk,.hz .sec>.brief,.hz .sec>.take,.hz .sec>.samples,.hz .sec>.photos,.hz .sec>.about,.hz .sec>.rail-wrap{margin-top:0}
+@media(max-width:600px){.hz .sec{padding:56px 0;gap:calc(var(--gap,40px)*.6)}}
+.hz .intro{display:grid;grid-template-columns:520px minmax(0,1fr);gap:56px}
 .hz h2{font-size:40px;font-weight:600;letter-spacing:-.01em;line-height:1.18}
 .hz h3{font-size:24px;font-weight:600;line-height:1.25}
 .hz .lead{font-size:18px;line-height:1.55}
@@ -313,7 +329,7 @@ li+li{margin-top:6px}
 .hz .themes{display:grid;grid-template-columns:1fr 1fr 360px;gap:40px;margin-top:28px;align-items:start}
 .hz .themes p{font-size:15px;margin-top:10px}
 .hz .brief{background:var(--warm);border-radius:12px;padding:32px 40px;margin-top:64px}
-.hz .brief .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:16px}
+.hz .brief .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:18px}
 .hz .brief span{display:block;color:var(--mut);font-weight:500;font-size:15px;margin-bottom:6px}
 .hz .brief b{font-size:24px;font-weight:600;line-height:1.3}
 .hz .people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
@@ -377,7 +393,7 @@ li+li{margin-top:6px}
 .hz .samples{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
 .hz .samples div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px}
 .hz .samples p{font-family:Harriz,serif;margin-top:16px;line-height:1.35}
-.hz .specs{display:flex;gap:32px;flex-wrap:wrap;margin-top:20px}
+.hz .specs{display:flex;gap:32px;flex-wrap:wrap;margin-top:24px}
 .hz .specs span{display:block;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
 .hz .specs b{font-size:18px;font-weight:600}
 .hz .zine{display:grid;gap:24px;justify-items:center}
@@ -668,11 +684,11 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
   <nav class="parts" aria-label="Harriz parts"><div class="wrap"><a href="#harriz"><b>01</b>Type design</a><a href="#harriz-design"><b>02</b>Designing with the typeface</a><a href="#harriz-exhibition"><b>03</b>Exhibition</a></div></nav>
 
   <div class="wrap">
-  <section class="sec" id="hz1"><div class="lab"><b>01</b>Inspiration and research</div>
+  <section class="sec" id="hz1" style="--gap:64px"><div class="lab"><b>01</b>Inspiration and research</div>
     <div class="refs">
       <div><h2>Rooted in Reno’s Basque community</h2>
         <p class="lead" style="margin-top:20px">We began with an audit of how Basque culture shows up in type today, from government branding and sports clubs to contemporary design studios.</p>
-        <p style="margin-top:16px;font-size:17px">We also explored Basque music, dance, festivals and art, and studied stone carvings, gravestones and wooden signs for their shapes, lettering and patterns. Three cultural symbols shaped the letters most: the Mus card game, the eguzkilore flower and the lauburu cross.</p></div>
+        <p style="margin-top:20px;font-size:17px">We also explored Basque music, dance, festivals and art, and studied stone carvings, gravestones and wooden signs for their shapes, lettering and patterns. Three cultural symbols shaped the letters most: the Mus card game, the eguzkilore flower and the lauburu cross.</p></div>
       <div class="pics"><figure class="chip"><img loading="lazy" src="assets/harriz/ref_mus.jpg" alt="Spanish playing cards used in the Basque card game Mus"><span>Mus: card-inspired shapes, decorative details, big bold lettering</span></figure>
         <div><figure class="chip"><img loading="lazy" src="assets/harriz/ref_eguzkilore.jpg" alt="Dried eguzkilore flower"><span>Eguzkilore: organic, star-like shapes</span></figure>
           <figure class="chip"><img loading="lazy" src="assets/harriz/ref_lauburu.jpg" alt="Lauburu, the four-armed Basque cross"><span>Lauburu: curved, four-part rhythm</span></figure></div></div>
@@ -697,7 +713,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
     <div class="brief"><span class="cap">Final brief</span><div class="two"><div><span>Inspiration</span><b>Mus, natural forms, the lauburu and the eguzkilore</b></div><div><span>Look and feel</span><b>Organic, interwoven, glutinative, decorative, lively</b></div></div></div>
   </section>
 
-  <section class="sec" id="hz2"><div class="lab"><b>02</b>Interviews</div>
+  <section class="sec" id="hz2" style="--gap:56px"><div class="lab"><b>02</b>Interviews</div>
     <div class="intro"><h2>The people who keep Basque culture alive in Reno</h2><p class="lead">Interviews were the heart of our research. We spoke with three members of Reno’s Basque community: a dancer, a Euskara teacher and a baker. Each showed us a different way culture is kept alive: through movement, through language and through food passed down in families.</p></div>
     <div class="people">
       <article><img loading="lazy" src="assets/harriz/iv_iraila.jpg" alt="Iraila Telleria at a festival in the Basque Country"><span class="cap">Culture through movement</span><q>“We want to keep our culture alive by dancing and expressing it through our feet and hands.”</q><b>Iraila Telleria</b><small>Dancer, Reno Basque Club. Visits family in the Basque Country every two years.</small></article>
@@ -707,32 +723,32 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
     <div class="take"><span class="cap">What we took into the type</span><p>Community, movement and tradition. We carried them into Harriz through its bold letters, flowing curves and decorative cut-outs.</p></div>
   </section>
 
-  <section class="sec" id="hz3"><div class="lab"><b>03</b>Conceptual ideas</div>
+  <section class="sec" id="hz3" style="--gap:32px"><div class="lab"><b>03</b>Conceptual ideas</div>
     <div class="concept"><figure class="chip"><img loading="lazy" src="assets/harriz/concept_hov.jpg" alt="The letters H, O and V annotated with bold structure, decorative interior, sharp angles, negative space and organic curves"><span>The five ideas, mapped onto H, O and V</span></figure>
       <div><h3>How the idea developed</h3><p style="margin-top:12px;font-size:17px">Our audit kept surfacing the same traits in Basque lettering: concave stems, sharp vertices, open counters and irregular, alternate forms. We turned them into five rules every letter follows: bold structure, a decorative star interior, negative space, organic curves and sharp angles.</p></div></div>
   </section>
 
-  <section class="sec" id="hz4"><div class="lab"><b>04</b>Implementation</div>
+  <section class="sec" id="hz4" style="--gap:48px"><div class="lab"><b>04</b>Implementation</div>
     <div class="intro"><div><span class="cap">Specific characteristics</span><h2 style="margin-top:12px">A small set of rules</h2></div><p class="lead">Every character follows the same few rules, so the alphabet reads as one family. We tested each rule across groups of letters that share a structure, starting with the star that ties them all together.</p></div>
     <div class="rail-wrap" data-rail><div class="rail" id="hz-rail" tabindex="0" aria-label="Characteristics, scroll sideways"></div>
       <div class="ctl"><button data-dir="-1" aria-label="Previous characteristics">←</button><div class="track"><i></i></div><button data-dir="1" aria-label="Next characteristics">→</button></div>
       <p class="note">Swipe the cards, use the arrows, or scroll sideways to see all eight characteristics.</p></div>
   </section>
 
-  <section class="sec" id="hz5"><div class="lab"><b>05</b>The typeface as a whole</div>
+  <section class="sec" id="hz5" style="--gap:32px"><div class="lab"><b>05</b>The typeface as a whole</div>
     <div class="sets" id="hz-sets"></div>
   </section>
-  <section class="sec" id="hz-all-sec"><div class="lab"><b>06</b>The full character set</div>
+  <section class="sec" id="hz-all-sec" style="--gap:40px"><div class="lab"><b>06</b>The full character set</div>
     <div class="intro"><h2>Every glyph at once</h2><p class="lead">All 71 glyphs of Harriz on one page: 26 letters, 8 accented capitals, 7 ligatures, 10 numerals and 20 marks and symbols.</p></div>
     <div class="all" id="hz-all"></div>
   </section>
 
-  <section class="sec" id="hz6"><div class="lab"><b>07</b>Letterform highlights</div>
+  <section class="sec" id="hz6" style="--gap:40px"><div class="lab"><b>07</b>Letterform highlights</div>
     <div class="intro"><h2>Three letters, one system</h2><p class="lead">Each highlight pairs a rule the whole alphabet shares with a detail only that letter has. Together they show how Harriz stays consistent as a family while giving each letter its own character.</p></div>
     <div class="hl" id="hz-hl"></div>
   </section>
 
-  <section class="sec" id="hz7"><div class="lab"><b>08</b>Typed examples</div>
+  <section class="sec" id="hz7" style="--gap:32px"><div class="lab"><b>08</b>Typed examples</div>
     <div class="intro"><h2>Harriz in use</h2><p class="lead">We set Basque words at display size and ran longer lines of text to see how the letters hold together, from a single headline down to small text.</p></div>
     <div class="head"><div class="lr"><span class="cap">Headline · Display</span><span class="sub" style="font-size:14px">Ongi etorri — “Welcome” in Euskara</span></div>
       <div class="hf" aria-label="Ongi etorri"><span style="margin-right:-.045em">O</span><span style="margin-right:-.02em">N</span><span style="margin-right:-.02em">G</span><span style="margin-right:-.155em">I</span><span>&nbsp;</span><span style="margin-right:-.06em">E</span><span style="margin-right:-.065em">T</span><span style="margin-right:-.04em">O</span><span style="margin-right:-.025em">RR</span><span>I</span></div></div>
@@ -742,7 +758,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
     </div>
   </section>
 
-  <section class="sec" id="hz8"><div class="lab"><b>09</b>Reflection</div>
+  <section class="sec" id="hz8" style="--gap:32px"><div class="lab"><b>09</b>Reflection</div>
     <div class="intro"><h2>What Harriz taught me</h2><div class="lead"><p>Harriz showed me how much research can shape a typeface. Listening to members of Reno’s Basque community and studying carved stones and painted signs gave each decision a reason, from the star cut-outs to the curved legs.</p><p style="margin-top:14px">Working as a team of three taught me how to keep a large character set consistent. When we changed the star, nearly every letter changed with it, so every decision had to hold up across the whole alphabet, not just one letter.</p></div></div>
   </section>
   <div class="next"><a href="#" style="background:transparent;color:var(--ink);padding-left:0">← All work</a><a href="#harriz-design">Next: Designing with the typeface →</a></div>
@@ -764,7 +780,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
   <nav class="parts" aria-label="Harriz parts"><div class="wrap"><a href="#harriz"><b>01</b>Type design</a><a href="#harriz-design"><b>02</b>Designing with the typeface</a><a href="#harriz-exhibition"><b>03</b>Exhibition</a></div></nav>
 
   <div class="wrap">
-  <section class="sec" id="hzd1"><div class="lab"><b>01</b>Zine</div>
+  <section class="sec" id="hzd1" style="--gap:40px"><div class="lab"><b>01</b>Zine</div>
     <div class="intro"><div><h2>A zine set in Harriz</h2><div class="specs"><div><span>Format</span><b>Square zine</b></div><div><span>Covers</span><b>5 × 5 in</b></div><div><span>Spreads</span><b>3 inside, 5 × 10 in</b></div><div><span>Printing</span><b>Risograph</b></div><div><span>Inks</span><b>Red + black on lime</b></div></div></div>
       <p class="lead" style="font-size:20px">A 5 × 5 in risograph zine that introduces Harriz one glyph set per spread, with the typeface set large and each set beside the image that inspired it.</p></div>
     <div class="zine">
@@ -784,19 +800,19 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
     </div>
   </section>
 
-  <section class="sec" id="hzd2"><div class="lab"><b>02</b>11 × 17 Poster</div>
+  <section class="sec" id="hzd2" style="--gap:56px"><div class="lab"><b>02</b>11 × 17 Poster</div>
     <div class="intro"><div><h2>A poster at full size</h2><div class="specs"><div><span>Format</span><b>11 × 17 in</b></div><div><span>Printing</span><b>Risograph</b></div></div></div>
       <p class="lead" style="font-size:20px">A poster that highlights our interviewees, with their names and the things they told us about Basque culture set across the design.</p></div>
     <figure><img loading="lazy" src="assets/harriz/dz_poster.jpg" alt="The green riso Tipographia Basque poster with exhibition dates, a lauburu and photos of Basque dancers" style="aspect-ratio:1200/804;object-fit:cover;object-position:50% 5%"></figure>
   </section>
 
-  <section class="sec" id="hzd3"><div class="lab"><b>03</b>4 × 6 Card</div>
+  <section class="sec" id="hzd3" style="--gap:56px"><div class="lab"><b>03</b>4 × 6 Card</div>
     <div class="intro"><div><h2>A card that fits in your hand</h2><div class="specs"><div><span>Format</span><b>4 × 6 in</b></div><div><span>Sides</span><b>Front and back</b></div><div><span>Printing</span><b>Risograph</b></div></div></div>
       <p class="lead" style="font-size:20px">A Mus card, from the Basque card game, designed to represent what we wanted to make with Harriz.</p></div>
     <figure><img loading="lazy" src="assets/harriz/dz_card.jpg" alt="A stack of gold 4 × 6 cards beside the HARRIZ zines on a gallery shelf" style="aspect-ratio:2/1;object-fit:cover"></figure>
   </section>
 
-  <section class="sec" id="hzd4"><div class="lab"><b>04</b>Letterpressed letters</div>
+  <section class="sec" id="hzd4" style="--gap:56px"><div class="lab"><b>04</b>Letterpressed letters</div>
     <div class="intro"><div><h2>Harriz in wood and ink</h2><div class="specs"><div><span>Process</span><b>Letterpress</b></div><div><span>Letters</span><b>AITZ</b></div><div><span>Blocks</span><b>18 × 24 in</b></div><div><span>Inks</span><b>4 Pantone</b></div></div></div>
       <div class="lead"><p>We laser cut hardboard into the shapes of our letters and glued them onto 18 × 24 in wooden boards to make our own printing blocks. The letters spell AITZ, Basque for rock or stone, a nod to the typeface’s name which means of stone or made of stone.</p><p style="margin-top:14px">Then we mixed our own ink by hand to match four Pantone colors: 212 U, 1495 U, 344 C and 2603 U. We printed each letter on paper on the press, and one sheet layers all four letters of AITZ on top of each other, so the colors overlap and mix.</p>
         <div class="sw"><div><i style="background:#f2779f"></i><small>Pantone 212 U</small></div><div><i style="background:#ff9a4d"></i><small>Pantone 1495 U</small></div><div><i style="background:#a0dab3"></i><small>Pantone 344 C</small></div><div><i style="background:#8a4fa0"></i><small>Pantone 2603 U</small></div></div>
@@ -807,7 +823,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
       <figure style="--r:768"><img loading="lazy" src="assets/harriz/lp_wall.jpg" alt="Letterpress blocks and prints hung on an orange gallery wall"><figcaption>The finished blocks and prints on display</figcaption></figure>
     </div>
   </section>
-  <section class="sec" id="hzd5"><div class="lab"><b>05</b>Reflection</div>
+  <section class="sec" id="hzd5" style="--gap:32px"><div class="lab"><b>05</b>Reflection</div>
     <div class="intro"><h2>What designing with Harriz taught me</h2><div class="lead"><p>Designing with Harriz showed me what a display typeface needs around it. Across the zine, the poster and the card, it worked best set large and carrying one idea at a time, with a plain sans serif doing the explaining.</p><p style="margin-top:14px">Letterpress took the typeface off the screen. Laser cutting our letters into printing blocks and mixing four Pantone inks by hand let us see Harriz’s star cut-outs and sharp vertices as physical shapes, in wood and ink.</p></div></div>
   </section>
   <div class="next"><a href="#harriz" style="background:transparent;color:var(--ink);padding-left:0">← Type design</a><a href="#harriz-exhibition">Next: Exhibition →</a></div>
@@ -829,22 +845,22 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
   <nav class="parts" aria-label="Harriz parts"><div class="wrap"><a href="#harriz"><b>01</b>Type design</a><a href="#harriz-design"><b>02</b>Designing with the typeface</a><a href="#harriz-exhibition"><b>03</b>Exhibition</a></div></nav>
 
   <div class="wrap">
-  <section class="sec" id="hze1"><div class="lab"><b>01</b>The exhibition</div>
+  <section class="sec" id="hze1" style="--gap:56px"><div class="lab"><b>01</b>The exhibition</div>
     <div class="intro"><h2>Tipografia Basque</h2><p class="lead">December 11, 2026 – January 29, 2027<br>McNamara Gallery, Church Fine Arts</p></div>
-    <div class="photos" style="margin-top:0">
-      <figure style="--r:768"><img loading="lazy" src="assets/harriz/lp_wall.jpg" alt="The letterpress blocks and prints on the orange gallery wall"><figcaption>The letterpress blocks and prints on the gallery wall</figcaption></figure>
-      <figure style="--r:1537"><img loading="lazy" src="assets/harriz/ex_fullwall.jpg" alt="The full Harriz wall: title and names, sketch grid, posters, AITZ letterpress prints, cards and zine"><figcaption>The full Harriz wall, read left to right</figcaption></figure>
+    <div class="photos">
+      <figure style="--r:430"><img loading="lazy" src="assets/harriz/lp_wall.jpg" alt="The letterpress blocks and prints on the orange gallery wall" style="aspect-ratio:430/560;object-fit:cover"><figcaption>The letterpress blocks and prints on the gallery wall</figcaption></figure>
+      <figure style="--r:754"><img loading="lazy" src="assets/harriz/ex_fullwall.jpg" style="aspect-ratio:754/560;object-fit:cover;object-position:left center" alt="The full Harriz wall: title and names, sketch grid, posters, AITZ letterpress prints, cards and zine"><figcaption>The full Harriz wall, read left to right</figcaption></figure>
     </div>
   </section>
 
-  <section class="sec" id="hze2"><div class="lab"><b>02</b>Planning</div>
+  <section class="sec" id="hze2" style="--gap:56px"><div class="lab"><b>02</b>Planning</div>
     <div class="intro"><h2>Planning the space</h2><div class="lead"><p>We planned the wall to follow the order we designed in, so visitors read the project left to right the way we made it.</p><p style="margin-top:14px">It opens with the title and our names, then a grid of sketches where the letterforms began. The letterpress prints fill the center as the largest pieces on the wall, with greetings in Euskara beside them: Ongi etorri (welcome), Kaixo (hello) and Eskerrik asko (thank you). The finished designs close the sequence on the right: the 11 × 17 posters along the top, the 4 × 6 cards stacked in a pyramid, and the zine’s square cover and spreads below.</p></div></div>
     <figure><img loading="lazy" src="assets/harriz/gallery_layout.jpg" alt="Gallery wall layout with the Harriz title, team names, Basque greetings and outlines for each piece" style="border:1px solid var(--line);background:#fff"><figcaption>Gallery wall layout: title and credits, greetings in Euskara, and where each piece hangs</figcaption></figure>
   </section>
 
-  <section class="sec" id="hze3"><div class="lab"><b>03</b>Installation</div>
+  <section class="sec" id="hze3" style="--gap:56px"><div class="lab"><b>03</b>Installation</div>
     <div class="intro"><h2>Harriz in the room</h2><p class="lead">The installation follows the order we worked in: sketches first, then the letterpress blocks and prints, then the finished riso pieces.</p></div>
-    <div class="photos">
+    <div class="photos" style="width:100%;max-width:834px;align-self:center">
       <figure style="--r:970"><img loading="lazy" src="assets/harriz/ex_sketches.jpg" alt="A grid of twelve sketch sheets pinned to the wall"><figcaption>Sketches: early HOV and ACME tests and letter studies</figcaption></figure>
       <figure style="--r:667"><img loading="lazy" src="assets/harriz/ex_blocks.jpg" alt="Rows of mirrored letterpress blocks with layered prints between them"><figcaption>The blocks hang mirrored, the way they sat on the press</figcaption></figure>
     </div>
@@ -853,7 +869,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
       <figure style="--r:1500"><img loading="lazy" src="assets/harriz/ex_zine.jpg" alt="The riso zine pinned open spread by spread on the wall"><figcaption>The riso zine, spread by spread</figcaption></figure>
     </div>
   </section>
-  <section class="sec" id="hze4"><div class="lab"><b>04</b>Reflection</div>
+  <section class="sec" id="hze4" style="--gap:56px"><div class="lab"><b>04</b>Reflection</div>
     <div class="intro"><h2>What the exhibition taught me</h2><div class="lead"><p>Hanging the work showed me that an exhibition is its own piece of design. Planning the wall in the order we worked in, from sketches to letterpress prints to the finished riso pieces, turned a semester of process into something visitors could read left to right.</p><p style="margin-top:14px">Seeing everything together also showed how far Harriz had come, from the first HOV and ACME sketches to a full typeface printed on a zine, a poster, a card and letterpress prints.</p></div></div>
   </section>
   <div class="next"><a href="#harriz-design" style="background:transparent;color:var(--ink);padding-left:0">← Designing with the typeface</a><a href="#">All work →</a></div>
