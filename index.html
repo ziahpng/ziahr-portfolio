@@ -19,7 +19,6 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 html:has(.hz:not([hidden])){scroll-padding-top:128px}
-@media(max-width:1309px){html:has(.hz:not([hidden])){scroll-padding-top:176px}}
 body{margin:0;background:#fff;color:#1e1e1e;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -281,13 +280,13 @@ li+li{margin-top:6px}
 .hz .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px}
 .hz .parts{border-bottom:1px solid var(--line);background:rgba(250,247,242,.94);backdrop-filter:blur(8px);position:sticky;top:56px;z-index:15}
 .hz .parts .wrap{display:flex;gap:40px;flex-wrap:wrap;position:relative}
-.hz .secnav{margin-left:auto;display:flex;gap:22px;flex-shrink:0;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
-.hz .parts.stuck .secnav{opacity:1;visibility:visible;transition:opacity .2s}
+.hz .secnav{margin-left:auto;display:none;gap:22px;flex-shrink:0}
+.hz .parts.stuck .secnav{display:flex;animation:secin .2s ease}@keyframes secin{from{opacity:0}}
+.hz .parts.stuck .wrap{flex-wrap:nowrap}
 .hz .secnav button{font-size:14px;font-weight:500;line-height:18px;color:#8a8380;padding:24px 0 14px;border-bottom:3px solid transparent;white-space:nowrap}
 .hz .secnav button:hover{color:var(--ink)}
 .hz .secnav button.on{color:var(--ink);border-color:var(--g)}
-@media(min-width:1310px){.hz .parts .wrap{flex-wrap:nowrap}}
-@media(max-width:1309px){.hz .secnav{position:absolute;left:0;right:0;top:100%;margin:0;gap:24px;padding:0 max(16px,5vw);overflow-x:auto;scrollbar-width:none;background:rgba(250,247,242,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}.hz .secnav::-webkit-scrollbar{display:none}.hz .secnav button{padding:12px 0 9px}}
+@media(max-width:1309px){.hz .secnav{flex:0 1 auto;min-width:0;margin-left:auto;overflow-x:auto;scrollbar-width:none}.hz .secnav::-webkit-scrollbar{display:none}.hz .secnav button{flex-shrink:0}.hz .parts.stuck .wrap{gap:24px}.hz .parts.stuck a span{display:none}}
 .hz .parts a{display:flex;gap:10px;text-decoration:none;font-weight:500;font-size:15px;color:#8a8380;padding:24px 0 14px;line-height:18px;border-bottom:3px solid transparent}
 .hz .parts a b{font-weight:600;letter-spacing:.04em}
 .hz .parts a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--r)}.hz .parts a[aria-current] b{color:var(--g)}
@@ -691,7 +690,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
       <div class="spec" aria-hidden="true"><div><span class="hf">H</span><small>U+0048</small></div><div><span class="hf">Ñ</span><small>U+00D1</small></div><div><span class="hf">RR</span><small>R + R ligature</small></div><div><span class="hf">&amp;</span><small>U+0026</small></div></div></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 220 70, 420 4, 720 30 C 1000 54, 1220 6, 1440 28 L1440 70 L0 70 Z" fill="#faf7f2"/></svg></header>
-  <nav class="parts" aria-label="Harriz parts"><div class="wrap"><a href="#harriz"><b>01</b>Type design</a><a href="#harriz-design"><b>02</b>Designing with the typeface</a><a href="#harriz-exhibition"><b>03</b>Exhibition</a></div></nav>
+  <nav class="parts" aria-label="Harriz parts"><div class="wrap"><a href="#harriz"><b>01</b><span>Type design</span></a><a href="#harriz-design"><b>02</b><span>Designing with the typeface</span></a><a href="#harriz-exhibition"><b>03</b><span>Exhibition</span></a></div></nav>
 
   <div class="wrap">
   <section class="sec" id="hz1" style="--gap:64px"><div class="lab"><b>01</b>Inspiration and research</div>
@@ -787,7 +786,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
       <div class="spec" aria-hidden="true"><div><span class="hf">H</span><small>U+0048</small></div><div><span class="hf">Ñ</span><small>U+00D1</small></div><div><span class="hf">RR</span><small>R + R ligature</small></div><div><span class="hf">&amp;</span><small>U+0026</small></div></div></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 220 70, 420 4, 720 30 C 1000 54, 1220 6, 1440 28 L1440 70 L0 70 Z" fill="#faf7f2"/></svg></header>
-  <nav class="parts" aria-label="Harriz parts"><div class="wrap"><a href="#harriz"><b>01</b>Type design</a><a href="#harriz-design"><b>02</b>Designing with the typeface</a><a href="#harriz-exhibition"><b>03</b>Exhibition</a></div></nav>
+  <nav class="parts" aria-label="Harriz parts"><div class="wrap"><a href="#harriz"><b>01</b><span>Type design</span></a><a href="#harriz-design"><b>02</b><span>Designing with the typeface</span></a><a href="#harriz-exhibition"><b>03</b><span>Exhibition</span></a></div></nav>
 
   <div class="wrap">
   <section class="sec" id="hzd1" style="--gap:40px"><div class="lab"><b>01</b>Zine</div>
@@ -852,7 +851,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
       <div class="spec" aria-hidden="true"><div><span class="hf">H</span><small>U+0048</small></div><div><span class="hf">Ñ</span><small>U+00D1</small></div><div><span class="hf">RR</span><small>R + R ligature</small></div><div><span class="hf">&amp;</span><small>U+0026</small></div></div></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 220 70, 420 4, 720 30 C 1000 54, 1220 6, 1440 28 L1440 70 L0 70 Z" fill="#faf7f2"/></svg></header>
-  <nav class="parts" aria-label="Harriz parts"><div class="wrap"><a href="#harriz"><b>01</b>Type design</a><a href="#harriz-design"><b>02</b>Designing with the typeface</a><a href="#harriz-exhibition"><b>03</b>Exhibition</a></div></nav>
+  <nav class="parts" aria-label="Harriz parts"><div class="wrap"><a href="#harriz"><b>01</b><span>Type design</span></a><a href="#harriz-design"><b>02</b><span>Designing with the typeface</span></a><a href="#harriz-exhibition"><b>03</b><span>Exhibition</span></a></div></nav>
 
   <div class="wrap">
   <section class="sec" id="hze1" style="--gap:56px"><div class="lab"><b>01</b>The exhibition</div>
@@ -978,7 +977,7 @@ function secSpy(){const v=document.querySelector('.view.hz:not([hidden])');if(!v
   parts.classList.toggle('stuck',top.getBoundingClientRect().bottom<=parts.offsetHeight+60);
   const btns=[...parts.querySelectorAll('.secnav button')];let cur=null;const lim=parts.getBoundingClientRect().bottom+80;
   btns.forEach(b=>{const t=document.getElementById(b.dataset.go);if(t&&t.getBoundingClientRect().top<=lim)cur=b;});
-  btns.forEach(b=>b.classList.toggle('on',b===cur));if(cur&&cur.parentElement.scrollWidth>cur.parentElement.clientWidth)cur.parentElement.scrollLeft=cur.offsetLeft-24;}
+  btns.forEach(b=>b.classList.toggle('on',b===cur));const sn=cur&&cur.parentElement;if(sn&&sn.scrollWidth>sn.clientWidth){const x=cur.offsetLeft-sn.offsetLeft;if(x<sn.scrollLeft||x+cur.offsetWidth>sn.scrollLeft+sn.clientWidth)sn.scrollLeft=x-12;}}
 addEventListener('scroll',secSpy,{passive:true});addEventListener('resize',secSpy);addEventListener('hashchange',()=>setTimeout(secSpy,50));setTimeout(secSpy,0);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
 }
