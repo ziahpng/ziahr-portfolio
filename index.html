@@ -408,10 +408,6 @@ li+li{margin-top:6px}
 .hz .specs{display:flex;gap:32px;flex-wrap:wrap;margin-top:24px}
 .hz .specs span{display:block;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
 .hz .specs b{font-size:18px;font-weight:600}
-.hz .zine{display:grid;gap:24px;justify-items:center}
-.hz .zine .covers{display:grid;grid-template-columns:repeat(2,minmax(0,480px));gap:16px}
-.hz .zine figure{width:min(960px,100%)}
-.hz .zine .covers figure{width:auto}
 .hz .about{display:grid;grid-template-columns:minmax(0,1fr) 1px 420px;gap:64px;background:var(--warm);border-radius:12px;padding:40px 48px;margin-top:40px}
 .hz .about .vr{background:var(--line)}
 .hz .about .big{font-size:20px;font-weight:500;line-height:1.5;margin:12px 0 14px}
@@ -421,6 +417,19 @@ li+li{margin-top:6px}
 .hz .sw small{display:block;font-size:12px;font-weight:500;margin-top:8px}
 .hz .photos{display:flex;gap:16px;align-items:flex-start;margin-top:28px}
 .hz .photos figure{flex:var(--r) 1 0}
+.hz .car{--h:min(360px,45vw)}.hz .car.sk{--h:min(358px,55vw)}
+.hz .car-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.hz .car-track::-webkit-scrollbar{display:none}
+.hz .car-track figure{flex:none;width:min-content;scroll-snap-align:start}
+.hz .car-track img{height:var(--h);width:auto;max-width:none;display:block}
+.hz .car-ctl{display:flex;align-items:center;gap:16px;margin-top:20px}
+.hz .car-cnt{flex:1;min-width:0;font-size:13px;font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums}
+.hz .car-dots{flex:1;display:flex;gap:8px;align-items:center;justify-content:center}
+.hz .car-dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:#d1cec9;transition:width .2s,background .2s}
+.hz .car-dots button[aria-current]{width:24px;background:var(--g)}
+.hz .car-btns{flex:1;display:flex;gap:8px;justify-content:flex-end}
+.hz .car-btns button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;font-size:18px;flex:none}
+@media(max-width:600px){.hz .car-dots{display:none}}
 .hz .next a{background:var(--g);color:#fff}
 .hz .hzfoot{background:var(--g);color:#fff;padding:40px 0}
 .hz .hzfoot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -428,7 +437,7 @@ li+li{margin-top:6px}
 .hz .hzfoot a{text-decoration:none;font-weight:500}.hz .hzfoot small{font-size:14px;opacity:.85}
 @media(max-width:1100px){.hz .intro,.hz .refs,.hz .concept,.hz .take,.hz .about,.hz .gv{grid-template-columns:minmax(0,1fr)}.hz .about .vr{display:none}.hz .themes{grid-template-columns:1fr 1fr}.hz .map{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.hz .top .body{grid-template-columns:minmax(0,1fr)}.hz .cols4{grid-template-columns:1fr 1fr;gap:28px 0}.hz .cols4>div:nth-child(3){padding-left:0;border-left:0}.hz .anat,.hz .people,.hz .hl{grid-template-columns:1fr 1fr}.hz .rail{grid-auto-columns:calc((100% - 24px)/2)}.hz .samples{grid-template-columns:minmax(0,1fr)}.hz .photos{flex-wrap:wrap}.hz .photos figure{flex-basis:40%}}
-@media(max-width:600px){.hz .top nav div{display:none}.hz .anat,.hz .people,.hz .hl,.hz .map,.hz .cols4,.hz .themes,.hz .brief .two{grid-template-columns:minmax(0,1fr)}.hz .cols4>div{padding:0;border-left:0}.hz .rail{grid-auto-columns:85%}.hz .gv{padding:28px}.hz .gv .stage{font-size:180px;height:230px}.hz .head{padding:28px}.hz .zine .covers{grid-template-columns:1fr 1fr}.hz .photos figure{flex-basis:100%}.hz h2{font-size:32px}}
+@media(max-width:600px){.hz .top nav div{display:none}.hz .anat,.hz .people,.hz .hl,.hz .map,.hz .cols4,.hz .themes,.hz .brief .two{grid-template-columns:minmax(0,1fr)}.hz .cols4>div{padding:0;border-left:0}.hz .rail{grid-auto-columns:85%}.hz .gv{padding:28px}.hz .gv .stage{font-size:180px;height:230px}.hz .head{padding:28px}.hz .photos figure{flex-basis:100%}.hz h2{font-size:32px}}
 
 /* ---------- pinned section bar (Cursive World, Sprout Banking) ---------- */
 .secbar{position:fixed;left:0;right:0;top:56px;z-index:14;background:var(--sbbg);border-bottom:1px solid var(--line);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
@@ -744,32 +753,51 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
     <div class="take"><span class="cap">What we took into the type</span><p>Community, movement and tradition. We carried them into Harriz through its bold letters, flowing curves and decorative cut-outs.</p></div>
   </section>
 
-  <section class="sec" id="hz3" style="--gap:32px"><div class="lab"><b>03</b>Conceptual ideas</div>
+  <section class="sec" id="hz-sk" style="--gap:32px"><div class="lab"><b>03</b>Sketches</div>
+    <h3>Preliminary versions</h3>
+    <div class="car sk" data-car><div class="car-track" tabindex="0" aria-label="Sketches, scroll sideways">
+      <figure data-t="HOV · v1"><img loading="lazy" width="1200" height="933" src="assets/harriz/sk_01.jpg" alt="Sketch: HOV · v1"><figcaption>01  HOV · v1</figcaption></figure>
+      <figure data-t="HOV · v3"><img loading="lazy" width="1200" height="911" src="assets/harriz/sk_02.jpg" alt="Sketch: HOV · v3"><figcaption>02  HOV · v3</figcaption></figure>
+      <figure data-t="BASQUE · v1, inspired by a flower"><img loading="lazy" width="1200" height="949" src="assets/harriz/sk_03.jpg" alt="Sketch: BASQUE · v1, inspired by a flower"><figcaption>03  BASQUE · v1, inspired by a flower</figcaption></figure>
+      <figure data-t="ACME · v1, using inspiration from the typeface"><img loading="lazy" width="1200" height="973" src="assets/harriz/sk_04.jpg" alt="Sketch: ACME · v1, using inspiration from the typeface"><figcaption>04  ACME · v1, using inspiration from the typeface</figcaption></figure>
+      <figure data-t="ACME · v2"><img loading="lazy" width="1200" height="960" src="assets/harriz/sk_05.jpg" alt="Sketch: ACME · v2"><figcaption>05  ACME · v2</figcaption></figure>
+      <figure data-t="ACME · v3"><img loading="lazy" width="1200" height="944" src="assets/harriz/sk_06.jpg" alt="Sketch: ACME · v3"><figcaption>06  ACME · v3</figcaption></figure>
+      <figure data-t="ACME · v4"><img loading="lazy" width="1200" height="929" src="assets/harriz/sk_07.jpg" alt="Sketch: ACME · v4"><figcaption>07  ACME · v4</figcaption></figure>
+      <figure data-t="ACME · a narrower take"><img loading="lazy" width="1200" height="928" src="assets/harriz/sk_08.jpg" alt="Sketch: ACME · a narrower take"><figcaption>08  ACME · a narrower take</figcaption></figure>
+      <figure data-t="ACME · a narrower take, set smaller"><img loading="lazy" width="1200" height="974" src="assets/harriz/sk_09.jpg" alt="Sketch: ACME · a narrower take, set smaller"><figcaption>09  ACME · a narrower take, set smaller</figcaption></figure>
+      <figure data-t="N, W and H studies"><img loading="lazy" width="1200" height="921" src="assets/harriz/sk_10.jpg" alt="Sketch: N, W and H studies"><figcaption>10  N, W and H studies</figcaption></figure>
+      <figure data-t="K, J and E studies"><img loading="lazy" width="1200" height="937" src="assets/harriz/sk_11.jpg" alt="Sketch: K, J and E studies"><figcaption>11  K, J and E studies</figcaption></figure>
+      <figure data-t="S, P and D studies"><img loading="lazy" width="1200" height="925" src="assets/harriz/sk_12.jpg" alt="Sketch: S, P and D studies"><figcaption>12  S, P and D studies</figcaption></figure>
+    </div>
+      <div class="car-ctl"><span class="car-cnt" aria-live="polite"></span><div class="car-dots"></div><div class="car-btns"><button data-dir="-1" aria-label="Previous sketch">←</button><button data-dir="1" aria-label="Next sketch">→</button></div></div></div>
+  </section>
+
+  <section class="sec" id="hz3" style="--gap:32px"><div class="lab"><b>04</b>Conceptual ideas</div>
     <div class="concept"><figure class="chip"><img loading="lazy" src="assets/harriz/concept_hov.jpg" alt="The letters H, O and V annotated with bold structure, decorative interior, sharp angles, negative space and organic curves"><span>The five ideas, mapped onto H, O and V</span></figure>
       <div><h3>How the idea developed</h3><p style="margin-top:12px;font-size:17px">Our audit kept surfacing the same traits in Basque lettering: concave stems, sharp vertices, open counters and irregular, alternate forms. We turned them into five rules every letter follows: bold structure, a decorative star interior, negative space, organic curves and sharp angles.</p></div></div>
   </section>
 
-  <section class="sec" id="hz4" style="--gap:48px"><div class="lab"><b>04</b>Implementation</div>
+  <section class="sec" id="hz4" style="--gap:48px"><div class="lab"><b>05</b>Implementation</div>
     <div class="intro"><div><span class="cap">Specific characteristics</span><h2 style="margin-top:12px">A small set of rules</h2></div><p class="lead">Every character follows the same few rules, so the alphabet reads as one family. We tested each rule across groups of letters that share a structure, starting with the star that ties them all together.</p></div>
     <div class="rail-wrap" data-rail><div class="rail" id="hz-rail" tabindex="0" aria-label="Characteristics, scroll sideways"></div>
       <div class="ctl"><button data-dir="-1" aria-label="Previous characteristics">←</button><div class="track"><i></i></div><button data-dir="1" aria-label="Next characteristics">→</button></div>
       <p class="note">Swipe the cards, use the arrows, or scroll sideways to see all eight characteristics.</p></div>
   </section>
 
-  <section class="sec" id="hz5" style="--gap:32px"><div class="lab"><b>05</b>The typeface as a whole</div>
+  <section class="sec" id="hz5" style="--gap:32px"><div class="lab"><b>06</b>The typeface as a whole</div>
     <div class="sets" id="hz-sets"></div>
   </section>
-  <section class="sec" id="hz-all-sec" style="--gap:40px"><div class="lab"><b>06</b>The full character set</div>
+  <section class="sec" id="hz-all-sec" style="--gap:40px"><div class="lab"><b>07</b>The full character set</div>
     <div class="intro"><h2>Every glyph at once</h2><p class="lead">All 71 glyphs of Harriz on one page: 26 letters, 8 accented capitals, 7 ligatures, 10 numerals and 20 marks and symbols.</p></div>
     <div class="all" id="hz-all"></div>
   </section>
 
-  <section class="sec" id="hz6" style="--gap:40px"><div class="lab"><b>07</b>Letterform highlights</div>
+  <section class="sec" id="hz6" style="--gap:40px"><div class="lab"><b>08</b>Letterform highlights</div>
     <div class="intro"><h2>Three letters, one system</h2><p class="lead">Each highlight pairs a rule the whole alphabet shares with a detail only that letter has. Together they show how Harriz stays consistent as a family while giving each letter its own character.</p></div>
     <div class="hl" id="hz-hl"></div>
   </section>
 
-  <section class="sec" id="hz7" style="--gap:32px"><div class="lab"><b>08</b>Typed examples</div>
+  <section class="sec" id="hz7" style="--gap:32px"><div class="lab"><b>09</b>Typed examples</div>
     <div class="intro"><h2>Harriz in use</h2><p class="lead">We set Basque words at display size and ran longer lines of text to see how the letters hold together, from a single headline down to small text.</p></div>
     <div class="head"><div class="lr"><span class="cap">Headline · Display</span><span class="sub" style="font-size:14px">Ongi etorri — “Welcome” in Euskara</span></div>
       <div class="hf" aria-label="Ongi etorri"><span style="margin-right:-.045em">O</span><span style="margin-right:-.02em">N</span><span style="margin-right:-.02em">G</span><span style="margin-right:-.155em">I</span><span>&nbsp;</span><span style="margin-right:-.06em">E</span><span style="margin-right:-.065em">T</span><span style="margin-right:-.04em">O</span><span style="margin-right:-.025em">RR</span><span>I</span></div></div>
@@ -779,7 +807,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
     </div>
   </section>
 
-  <section class="sec" id="hz8" style="--gap:32px"><div class="lab"><b>09</b>Reflection</div>
+  <section class="sec" id="hz8" style="--gap:32px"><div class="lab"><b>10</b>Reflection</div>
     <div class="intro"><h2>What Harriz taught me</h2><div class="lead"><p>Harriz demonstrated to me the extent to which a typeface can be shaped by research. Every choice, from the curved legs to the star cutouts, had a purpose after hearing from members of Reno’s Basque community and examining painted signs and carved stones.</p><p style="margin-top:14px">I learned how to maintain consistency across a wide range of characters while working as a team of three. Every choice we made had to be consistent throughout the entire alphabet, not just a single letter, since almost every letter changed along with the star.</p></div></div>
   </section>
   <div class="next"><a href="#" style="background:transparent;color:var(--ink);padding-left:0">← All work</a><a href="#harriz-design">Next: Designing with the typeface →</a></div>
@@ -804,13 +832,14 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
   <section class="sec" id="hzd1" style="--gap:40px"><div class="lab"><b>01</b>Zine</div>
     <div class="intro"><div><h2>A zine set in Harriz</h2><div class="specs"><div><span>Format</span><b>Square zine</b></div><div><span>Covers</span><b>5 × 5 in</b></div><div><span>Spreads</span><b>3 inside, 5 × 10 in</b></div><div><span>Printing</span><b>Risograph</b></div><div><span>Inks</span><b>Red + black on lime</b></div></div></div>
       <p class="lead" style="font-size:20px">A 5 × 5 in risograph zine that introduces Harriz one glyph set per spread, with the typeface set large and each set beside the image that inspired it.</p></div>
-    <div class="zine">
-      <div class="covers"><figure><img loading="lazy" src="assets/harriz/zine_front.jpg" alt="Zine front cover: HARRIZ, Euskal hizki tipografia, over a photo of a house"><figcaption>Front cover · 5 × 5 in</figcaption></figure>
-        <figure><img loading="lazy" src="assets/harriz/zine_back.jpg" alt="Zine back cover: ligatures and accented letters over the lauburu"><figcaption>Back cover · Ligatures and accents · 5 × 5 in</figcaption></figure></div>
-      <figure><img loading="lazy" src="assets/harriz/zine_spread1.jpg" alt="Spread 1: introduction to Harriz and the full alphabet beside a Mus card"><figcaption>Spread 1 · Introduction and alphabet · 5 × 10 in</figcaption></figure>
-      <figure><img loading="lazy" src="assets/harriz/zine_spread2.jpg" alt="Spread 2: numerals and punctuation around the eguzkilore"><figcaption>Spread 2 · Numerals and punctuation · 5 × 10 in</figcaption></figure>
-      <figure><img loading="lazy" src="assets/harriz/zine_spread3.jpg" alt="Spread 3: special characters between Mus cards and the lauburu"><figcaption>Spread 3 · Special characters · 5 × 10 in</figcaption></figure>
+    <div class="car" data-car><div class="car-track" tabindex="0" aria-label="Zine pages, scroll sideways">
+      <figure data-t="Front cover"><img loading="lazy" width="1000" height="1000" src="assets/harriz/zine_front.jpg" alt="Zine front cover: HARRIZ, Euskal hizki tipografia, over a photo of a house"><figcaption>Front cover · 5 × 5 in</figcaption></figure>
+      <figure data-t="Spread 1"><img loading="lazy" width="1600" height="800" src="assets/harriz/zine_spread1.jpg" alt="Spread 1: introduction to Harriz and the full alphabet beside a Mus card"><figcaption>Spread 1 · Introduction and alphabet · 5 × 10 in</figcaption></figure>
+      <figure data-t="Spread 2"><img loading="lazy" width="1600" height="800" src="assets/harriz/zine_spread2.jpg" alt="Spread 2: numerals and punctuation around the eguzkilore"><figcaption>Spread 2 · Numerals and punctuation · 5 × 10 in</figcaption></figure>
+      <figure data-t="Spread 3"><img loading="lazy" width="1600" height="800" src="assets/harriz/zine_spread3.jpg" alt="Spread 3: special characters between Mus cards and the lauburu"><figcaption>Spread 3 · Special characters · 5 × 10 in</figcaption></figure>
+      <figure data-t="Back cover"><img loading="lazy" width="1000" height="1000" src="assets/harriz/zine_back.jpg" alt="Zine back cover: ligatures and accented letters over the lauburu"><figcaption>Back cover · Ligatures and accents · 5 × 5 in</figcaption></figure>
     </div>
+      <div class="car-ctl"><span class="car-cnt" aria-live="polite"></span><div class="car-dots"></div><div class="car-btns"><button data-dir="-1" aria-label="Previous page">←</button><button data-dir="1" aria-label="Next page">→</button></div></div></div>
     <figure><img loading="lazy" src="assets/harriz/dz_zine_print.jpg" alt="The printed Harriz zine, cards and prints laid out on red and lime paper" style="aspect-ratio:2000/1177;object-fit:cover"></figure>
     <div class="about" style="grid-template-columns:minmax(0,1fr)">
       <div><span class="cap">Spread by spread</span><ul>
@@ -825,8 +854,10 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
   <section class="sec" id="hzd2" style="--gap:56px"><div class="lab"><b>02</b>11 × 17 Poster</div>
     <div class="intro"><div><h2>A poster at full size</h2><div class="specs"><div><span>Format</span><b>11 × 17 in</b></div><div><span>Printing</span><b>Risograph</b></div></div></div>
       <p class="lead" style="font-size:20px">A poster that highlights our interviewees, with their names and the things they told us about Basque culture set across the design.</p></div>
-    <figure><img loading="lazy" src="assets/harriz/dz_poster.jpg" alt="The green riso Tipographia Basque poster with exhibition dates, a lauburu and photos of Basque dancers" style="aspect-ratio:1200/804;object-fit:cover;object-position:50% 5%"></figure>
-    <figure style="max-width:640px;width:100%;margin-inline:auto"><img loading="lazy" src="assets/harriz/dz_poster_print.jpg" alt="The printed green Eskerrik Asko interview panel poster pinned to a wall" style="aspect-ratio:1187/1600;object-fit:cover"></figure>
+    <div class="photos" style="margin-top:0">
+      <figure style="--r:1108"><img loading="lazy" src="assets/harriz/dz_poster.jpg" alt="The green riso Tipographia Basque poster with exhibition dates, a lauburu and photos of Basque dancers" style="aspect-ratio:709/640;object-fit:cover;object-position:100% 0"></figure>
+      <figure style="--r:742"><img loading="lazy" src="assets/harriz/dz_poster_print.jpg" alt="The printed green Eskerrik Asko interview panel poster pinned to a wall" style="aspect-ratio:1187/1600;object-fit:cover"></figure>
+    </div>
   </section>
 
   <section class="sec" id="hzd3" style="--gap:56px"><div class="lab"><b>03</b>4 × 6 Card</div>
@@ -874,6 +905,7 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
       <figure style="--r:430"><img loading="lazy" src="assets/harriz/lp_wall.jpg" alt="The letterpress blocks and prints on the orange gallery wall" style="aspect-ratio:430/560;object-fit:cover"><figcaption>The letterpress blocks and prints on the gallery wall</figcaption></figure>
       <figure style="--r:754"><img loading="lazy" src="assets/harriz/ex_fullwall.jpg" style="aspect-ratio:754/560;object-fit:cover;object-position:left center" alt="The full Harriz wall: title and names, sketch grid, posters, AITZ letterpress prints, cards and zine"><figcaption>The full Harriz wall, read left to right</figcaption></figure>
     </div>
+    <figure><img loading="lazy" src="assets/harriz/ex_wall_straight.jpg" alt="The whole Harriz wall straight on: sketch grid, Eskerrik asko posters, AITZ letterpress prints, the card pyramid and the zine"><figcaption>The full wall, read left to right: sketches, the AITZ letterpress prints, then the cards and the zine</figcaption></figure>
   </section>
 
   <section class="sec" id="hze2" style="--gap:56px"><div class="lab"><b>02</b>Planning</div>
@@ -883,12 +915,14 @@ body[data-v^="harriz"] :is(a,button,input,select,label,summary,[data-go],[role=b
 
   <section class="sec" id="hze3" style="--gap:56px"><div class="lab"><b>03</b>Installation</div>
     <div class="intro"><h2>Harriz in the room</h2><p class="lead">The installation follows the order we worked in: sketches first, then the letterpress blocks and prints, then the finished riso pieces.</p></div>
-    <div class="photos" style="width:100%;max-width:834px;align-self:center">
+    <div class="photos">
       <figure style="--r:970"><img loading="lazy" src="assets/harriz/ex_sketches.jpg" alt="A grid of twelve sketch sheets pinned to the wall"><figcaption>Sketches: early HOV and ACME tests and letter studies</figcaption></figure>
       <figure style="--r:667"><img loading="lazy" src="assets/harriz/ex_blocks.jpg" alt="Rows of mirrored letterpress blocks with layered prints between them"><figcaption>The blocks hang mirrored, the way they sat on the press</figcaption></figure>
+      <figure style="--r:623"><img loading="lazy" src="assets/harriz/ex_lp_wall.jpg" alt="The red letterpress wall: mirrored blocks in rows above and below, layered prints between them"><figcaption>Blocks above and below, with the layered prints between them</figcaption></figure>
     </div>
     <div class="photos">
       <figure style="--r:667"><img loading="lazy" src="assets/harriz/ex_aitz.jpg" alt="Close-up of the AITZ print with four overlapping letters"><figcaption>The AITZ print up close, all four letters overlapping</figcaption></figure>
+      <figure style="--r:666"><img loading="lazy" src="assets/harriz/ex_posters.jpg" alt="Two green Eskerrik asko riso posters hung above the A letterpress print"><figcaption>The riso posters hung above the letterpress prints</figcaption></figure>
       <figure style="--r:1500"><img loading="lazy" src="assets/harriz/ex_zine.jpg" alt="The riso zine pinned open spread by spread on the wall"><figcaption>The riso zine, spread by spread</figcaption></figure>
     </div>
     <figure><img loading="lazy" src="assets/harriz/dz_card.jpg" alt="A stack of gold 4 × 6 cards beside the HARRIZ zines on a gallery shelf" style="aspect-ratio:2/1;object-fit:cover"><figcaption>The 4 × 6 cards stacked beside the zines on the gallery shelf</figcaption></figure>
@@ -953,6 +987,14 @@ document.querySelectorAll('[data-rail]').forEach(w=>{const r=w.querySelector('.r
   w.querySelectorAll('.ctl button').forEach(b=>b.addEventListener('click',()=>{const c=r.querySelector('article'),d=+b.dataset.dir,max=r.scrollWidth-r.clientWidth;
     if(d>0&&r.scrollLeft>max-4)r.scrollTo({left:0,behavior:'smooth'});else if(d<0&&r.scrollLeft<4)r.scrollTo({left:max,behavior:'smooth'});else r.scrollBy({left:d*(c.offsetWidth+24),behavior:'smooth'});}));
   r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();});
+document.querySelectorAll('[data-car]').forEach(c=>{const tr=c.querySelector('.car-track'),items=[...tr.children],n=items.length,cnt=c.querySelector('.car-cnt'),dots=c.querySelector('.car-dots');let i=0,busy=0;
+  dots.innerHTML=items.map((_,k)=>`<button aria-label="Go to ${k+1} of ${n}"></button>`).join('');const db=[...dots.children];
+  const paint=()=>{cnt.textContent=`${i+1} / ${n} · ${items[i].dataset.t}`;db.forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));};
+  const pos=k=>Math.min(items[k].offsetLeft-items[0].offsetLeft,tr.scrollWidth-tr.clientWidth);
+  const go=k=>{i=(k+n)%n;busy=Date.now();tr.scrollTo({left:pos(i),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});paint();};
+  c.querySelectorAll('.car-btns button').forEach(b=>b.addEventListener('click',()=>go(i+ +b.dataset.dir)));db.forEach((b,k)=>b.addEventListener('click',()=>go(k)));
+  tr.addEventListener('scroll',()=>{if(Date.now()-busy<700)return;const x=tr.scrollLeft,max=tr.scrollWidth-tr.clientWidth;let best=0;items.forEach((_,k)=>{if(Math.abs(pos(k)-x)<Math.abs(pos(best)-x))best=k});if(x>=max-2){const f=items.findIndex((_,k)=>pos(k)>=max-2);if(i>=f)return;best=n-1;}if(best!==i){i=best;paint();}},{passive:true});
+  paint();});
 const cp=c=>'U+'+[...c].map(x=>x.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')).join(' ');
 const punct=[['.','Period'],[',','Comma'],[':','Colon'],[';','Semicolon'],['!','Exclamation mark'],['?','Question mark'],['"','Quotation mark'],["'",'Apostrophe'],['“','Left double quote'],['”','Right double quote'],['-','Hyphen'],['–','En dash'],['—','Em dash'],['(','Left parenthesis'],[')','Right parenthesis'],['&','Ampersand'],['@','At sign'],['~','Tilde'],['£','Pound sign'],['×','Multiplication sign']];
 const sets=[['Letters','A–Z',[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>[c,'Letter '+c,cp(c)]),'letter'],
